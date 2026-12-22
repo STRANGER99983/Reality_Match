@@ -51,27 +51,32 @@ The system will use a relational database consisting of 4 core data tables and 1
 ## 6. Selected Extensions
 Following the course guidelines (2 extensions from Group A + 2 extensions from Group B):
 
-- **Group A (Core Extensions):**
-  1. **Asynchronous database operations on the server:** Handling database queries asynchronously in the background without blocking server threads, including proper result handling and error recovery.
-  2. **Maps and geolocation integration:** Displaying offline game venues on an interactive map and allowing users to view and select locations geographically.
+- **Group A (Core Extensions — MVP):**
+  1. **Maps and geolocation integration:** Displaying offline game venues on an interactive map and allowing users to view and select locations geographically.
+  2. **File transfer:** Uploading and downloading files through the server with validation and access control.
 
 - **Group B (Supplementary Extensions):**
-  1. **Saving and loading data in JSON files:** Exporting and importing system data (e.g., match records or venue lists) in JSON format in addition to the relational database.
-  2. **SQL Injection protection with tests:** Using parameterized queries for all database operations, supported by documentation and automated tests verifying that malicious SQL inputs are safely blocked.
+  - *MVP:*
+    1. **Saving and loading data in JSON files:** Exporting and importing system data in JSON format in addition to the relational database.
+    2. **SQL Injection protection with tests:** Using parameterized queries for all database operations, supported by documentation and automated tests verifying that malicious SQL inputs are safely blocked.
+  - *Stage 2 / Post-MVP:*
+    3. **External API usage:** Integrating external APIs for maps and weather forecasts attached to game locations.
+    4. **Hardware component:** Using microphone and camera hardware for Stage 2 audio/video call rooms (via Angular-compatible third-party libraries/SDKs).
+
+*Note on Authentication / Security (Future Suggestion):* As a potential future enhancement, authentication and security responsibility may be delegated to Google sign-in (Google OAuth) so the application does not need to store or hash passwords locally.
 
 *Note on Stage 2 / Post-MVP Video Call Room:* In Stage 2, remote match fallback for bad weather will be integrated via Angular-compatible third-party libraries/SDKs (e.g., Jitsi Meet External API / WebRTC wrapper libraries compatible with Angular without conflicting with Angular's zone/change-detection lifecycle, avoiding custom media servers).
 
 ---
 
 ## 7. Technical Challenges & Feasibility Check
-- **Main Challenges:** Implementing asynchronous database operations on the server and integrating maps/geolocation features. Both are unfamiliar technologies and serve as core pillars of the platform.
-- **Feasibility Check:** Before full-scale implementation, I will build small standalone prototypes and run targeted integration tests to verify that concurrent/asynchronous database requests prevent double-booking conflicts and that map coordinates render and filter accurately.
+- **Main Challenges:** Integrating interactive maps and geolocation, implementing secure server-side file transfer with validation and access control, integrating external APIs (weather and map services), and managing hardware access (camera and microphone permissions) for Stage 2 call rooms.
+- **Feasibility Check:** Before full-scale implementation, I will build small standalone prototypes and run targeted tests to verify that map coordinates render and filter accurately, file uploads/downloads enforce type and size constraints with authorization checks, and hardware permissions for audio/video devices integrate cleanly within Angular.
 
 ---
 
 ## 8. Out of Scope (Project Boundaries & Phased Delivery)
 To keep the project scope realistic and ensure high execution quality:
-- **Stage 1 (MVP Focus):** The initial release focuses strictly on account management, conflict-free offline game booking on the interactive map, match result logging with ELO updates, user profiles, and basic Admin moderation. Tournaments, the `Organizer` role, complex cheating/result dispute workflows, and the bad-weather video call room fallback are deferred to **Stage 2 (Post-MVP)**.
+- **Stage 1 (MVP Focus):** The initial release focuses strictly on account management, conflict-free offline game booking on the interactive map, match result logging with ELO updates, user profiles, server-side file transfer, and basic Admin moderation. Tournaments, the `Organizer` role, complex cheating/result dispute workflows, external weather/maps API enhancements, and hardware-backed bad-weather video call room fallback are deferred to **Stage 2 (Post-MVP)**.
 - **No real-time online gameplay or board monitoring:** The platform coordinates matches, logs results, and (in Stage 2) provides a simple audio/video call room fallback; it does not host interactive digital board games or monitor physical board states. If neither player records the moves after a match, the system will simply mark the moves as not saved rather than attempting to reconstruct them.
 - **No built-in AI features:** AI move analysis, automated cheat detection, and AI matchmaking assistants will not be included.
-
